@@ -40,7 +40,13 @@
     height: 1900px;
     margin: 30px auto;
 
-    background: linear-gradient(#9bc4e4, #dceefa);
+    background:
+    url("imatges/fondo.png"),
+    linear-gradient(#9bc4e4, #dceefa);
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
 
     border: 5px solid #000;
     box-shadow: 8px 8px #000;
@@ -131,6 +137,15 @@
     height: 180px;
     object-fit: contain;
     image-rendering: pixelated;
+}
+.premi-imatge {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 15px auto;
+    border: 4px solid #000;
+    box-shadow: 5px 5px #000;
+    display: block;
 }
 
 /* =========================
@@ -513,12 +528,96 @@
 
     pointer-events: none;
 }
+/* =========================
+   BRILLANTOR DEL COFRE
+========================= */
+
+.cofre-brillant {
+
+    animation:
+        tremolar 0.8s ease-in-out,
+        brillantorCofre 0.8s ease-in-out;
+
+}
+
+@keyframes brillantorCofre {
+
+    0% {
+        filter:
+            brightness(1)
+            drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+    }
+
+    25% {
+        filter:
+            brightness(1.8)
+            drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    }
+
+    50% {
+        filter:
+            brightness(2.3)
+            drop-shadow(0 0 25px rgba(255, 255, 255, 1));
+    }
+
+    75% {
+        filter:
+            brightness(1.7)
+            drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+    }
+
+    100% {
+        filter:
+            brightness(1)
+            drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+    }
+}
+
+
+/* =========================
+   BOTÓ DE MÚSICA
+========================= */
+
+#botoMusica {
+
+    position: fixed;
+
+    bottom: 20px;
+    right: 20px;
+
+    background: #26365c;
+
+    border: 4px solid #000;
+    box-shadow: 5px 5px #000;
+
+    color: white;
+
+    padding: 10px 14px;
+
+    font-family: monospace;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 2500;
+}
+
+#botoMusica:hover {
+    transform: translate(-2px, -2px);
+}
 </style>
 ```
 
 </head>
 
 <body>
+    <audio id="musicaFons" loop>
+    <source src="musica_nadal_calendari.mp3" type="audio/mpeg">
+</audio>
+
+<button id="botoMusica" onclick="alternarMusica()">
+    🎵 MÚSICA ON
+</button>
 <div id="compteEnrere">
     <div class="comptador-titol">❄️ SEGÜENT COFRE</div>
     <div id="tempsRestant">Calculant...</div>
@@ -610,11 +709,11 @@ calendari.appendChild(personatge);
 // =========================
 
 const textosIntro = [
-    "He preparat una petita aventura per a tu... ❤️",
+    "Hola Guillem :)",
 
-    "Durant els pròxims 30 dies hauràs d'anar descobrint els cofres que he amagat pel mapa. ❄️",
+    "He preparat una petita aventura per a tu... ",
 
-    "Però hi ha una cosa que no sabràs mai abans d'obrir-los... 👀",
+    "Durant els pròxims 30 dies hauràs d'anar descobrint què s'hi amaga en els cofres trobaràs pel mapa. ",
 
     "Quina sorpresa t'haurà tocat? 🎁",
 
@@ -733,7 +832,11 @@ function següentDialeg() {
 escriureText(textosIntro[0]);
 function comencarAventura() {
 
-    const intro = document.getElementById("intro");
+    // Activem l'àudio després de la interacció
+    començarMusica();
+
+    const intro =
+        document.getElementById("intro");
 
     intro.classList.add("desapareixer");
 
@@ -764,7 +867,11 @@ function saltarIntro() {
 
     clearInterval(temporitzadorText);
 
-    const intro = document.getElementById("intro");
+    // Activem la música
+    començarMusica();
+
+    const intro =
+        document.getElementById("intro");
 
     intro.classList.add("desapareixer");
 
@@ -791,36 +898,36 @@ calendari.appendChild(cami);
 // ===============================
 
 const premis = [
-    "Premi del dia 1 🎁",
-    "Premi del dia 2 🎁",
-    "Premi del dia 3 🎁",
-    "Premi del dia 4 🎁",
-    "Premi del dia 5 🎁",
-    "Premi del dia 6 🎁",
-    "Premi del dia 7 🎁",
-    "Premi del dia 8 🎁",
-    "Premi del dia 9 🎁",
-    "Premi del dia 10 🎁",
-    "Premi del dia 11 🎁",
-    "Premi del dia 12 🎁",
-    "Premi del dia 13 🎁",
-    "Premi del dia 14 🎁",
-    "Premi del dia 15 🎁",
-    "Premi del dia 16 🎁",
-    "Premi del dia 17 🎁",
-    "Premi del dia 18 🎁",
-    "Premi del dia 19 🎁",
-    "Premi del dia 20 🎁",
-    "Premi del dia 21 🎁",
-    "Premi del dia 22 🎁",
-    "Premi del dia 23 🎁",
-    "Premi del dia 24 🎁",
-    "Premi del dia 25 🎁",
-    "Premi del dia 26 🎁",
-    "Premi del dia 27 🎁",
-    "Premi del dia 28 🎁",
-    "Premi del dia 29 🎁",
-    "Premi del dia 30 🎁"
+    "Perquè comencis una nova col·lecció. Obre el regal del dia 22 🎁",
+    "Un petit caprici per fer més dolç el dia. Premi del dia 23 🎁",
+    "Potser avui trobaràs la peça que et faltava. ",
+    " Ja és Nadal, pero hi han hagut algunes complicacions al llarg de la nit... clica el següent enllaç per saber què passa:  https://juliaave.github.io/joc-de-nadal/",
+    "Alguna cosa perquè no passis fred... Obre el dia 26",
+    "Perquè no perdis el fil de les històries. El teu regal t'espera en el número 27",
+    "T'espera una activitat molt nadalenca per fer en parella ❤️. Premi del dia 28",
+    "Perquè tu em completes (en tots els sentits ;)). Obre el següent enllaç per descobrir el premi d'avui: https://puzzel.org/es/jigsaw/play?p=-P0fljJdSwgRBBuoje3x",
+    "Per molts anys Guillem ❤️ Has guanyat un taller de cuina peruana!😋🧑‍🍳",
+    "El paquet 31 amaga el tresor més preuat per la gran majoria d'homes. Què creus que serà?",
+    "Perquè no perdis la noció del temps",
+    "Perquè segueixis completant la teva col·lecció",
+    "El paquet número 3 conté petits fragments del meu cor ❤️",
+    "Alguna cosa que t'endolçarà el dia. Obre el regal número 4",
+    "Per poder seguir capturant molts més moments junts. Obre el paquet número 5",
+    "Alguna coseta que em fa pensar en tu i la podràs portar allà on vagis",
+    "Quin record desbloquejarem avui? Obre el regal del dia 7.",
+    "Un xute d'energia perquè segueixis a tope amb l'estudi!💪",
+    "Alguna cosa tan brillant com el teu somriure. Obre el paquet número 9",
+    "Ja estem a dia 10 i la sorpresa d'avui serà terroríficaa😶‍🌫️",
+    "Alguna coseta molt útil ara que estem a hivern😘",
+    "---",
+    "Potser en algun dels regals li faltava alguna cosa... 🎁",
+    "Amb el regal número 14 podàs donar per finalitzada la col·lecció. ",
+    "Ja queda menys perquè s'acabi el calendari! El regal d'avui és un joc coperatiuuu. Has guanyat Bread and Fred 🎁",
+    "Per si no en tenies prou trencan-te el cap amb els problemes de TDR...",
+    "El dia 17 conté un detallet per donar-te força",
+    "Perquè vegis que et tinc en ment dia i nit t'he fet una playlist amb algunes cançons que em recorden a tu. https://open.spotify.com/playlist/0KoJQyJ1btywXO89QCHKSh?si=b189bbcd086d45fe&pt=d871065f9c3b1e7901709cd930ad866a",
+    "Penúltim dia del calendari... M'ho he passat molt bé preparan-te tots aquests detallets jeje. Obre el sobre 19 per saber què t'espera avui.",
+    "Avui és el nostre aniversar! Que fort ja un any (ara si que oficial jeje). El teu regal és anar a una cabana als arbres!"
 ];
 
 
@@ -881,6 +988,243 @@ const noms = {
     llegendari: "LLEGENDARI"
 };
 
+
+// ===============================
+// MÚSICA DE NADAL
+// ===============================
+
+const musicaFons =
+    document.getElementById("musicaFons");
+
+let musicaActiva = true;
+
+
+// Volum de la música
+musicaFons.volume = 0.12;
+
+
+// ===============================
+// COMENÇAR MÚSICA
+// ===============================
+
+function començarMusica() {
+
+    if (!musicaActiva) return;
+
+    musicaFons.play().catch(function(error) {
+
+        console.log(
+            "No s'ha pogut iniciar la música:",
+            error
+        );
+
+    });
+}
+
+
+// ===============================
+// ENCENDRE / APAGAR MÚSICA
+// ===============================
+
+function alternarMusica() {
+
+    const boto =
+        document.getElementById("botoMusica");
+
+
+    if (musicaActiva) {
+
+        musicaActiva = false;
+
+        musicaFons.pause();
+
+        boto.textContent =
+            "🔇 MÚSICA OFF";
+
+    } else {
+
+        musicaActiva = true;
+
+        començarMusica();
+
+        boto.textContent =
+            "🎵 MÚSICA ON";
+    }
+}
+// ===============================
+// EFECTES DE SO DEL COFRE
+// ===============================
+
+let audioContext = null;
+
+
+// Creem el sistema de so
+function iniciarAudio() {
+
+    if (!audioContext) {
+
+        audioContext =
+            new (window.AudioContext ||
+            window.webkitAudioContext)();
+
+    }
+
+    if (audioContext.state === "suspended") {
+
+        audioContext.resume();
+
+    }
+}
+
+
+// Funció per crear una nota
+function tocarNota(
+    freq,
+    duracio,
+    volum = 0.04,
+    tipus = "sine"
+) {
+
+    if (!audioContext) return;
+
+    const ara =
+        audioContext.currentTime;
+
+    const oscillator =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+
+    oscillator.type = tipus;
+
+    oscillator.frequency.value =
+        freq;
+
+
+    gain.gain.setValueAtTime(
+        0,
+        ara
+    );
+
+    gain.gain.linearRampToValueAtTime(
+        volum,
+        ara + 0.03
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        ara + duracio
+    );
+
+
+    oscillator.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+
+    oscillator.start(ara);
+
+    oscillator.stop(
+        ara + duracio + 0.05
+    );
+}
+
+
+// ===============================
+// SO D'OBRIR EL COFRE
+// ===============================
+
+function soObrirCofre() {
+
+    iniciarAudio();
+
+    tocarNota(
+        130,
+        0.25,
+        0.10,
+        "triangle"
+    );
+
+    setTimeout(function() {
+
+        tocarNota(
+            196,
+            0.25,
+            0.09,
+            "triangle"
+        );
+
+    }, 120);
+
+
+    setTimeout(function() {
+
+        tocarNota(
+            294,
+            0.35,
+            0.08,
+            "triangle"
+        );
+
+    }, 240);
+
+
+    setTimeout(function() {
+
+        tocarNota(
+            587,
+            0.5,
+            0.06,
+            "sine"
+        );
+
+    }, 430);
+}
+
+
+// ===============================
+// SO DE LA LLUM MÀGICA
+// ===============================
+
+function soLlum() {
+
+    iniciarAudio();
+
+    tocarNota(
+        523,
+        0.5,
+        0.05,
+        "sine"
+    );
+
+
+    setTimeout(function() {
+
+        tocarNota(
+            659,
+            0.6,
+            0.05,
+            "sine"
+        );
+
+    }, 100);
+
+
+    setTimeout(function() {
+
+        tocarNota(
+            784,
+            0.7,
+            0.04,
+            "sine"
+        );
+
+    }, 200);
+}
 
 // ===============================
 // OBRIR UN DIA
@@ -966,6 +1310,7 @@ function tancarCofre() {
 
     // Reiniciem el cofre
     cofre.classList.remove("cofre-tremolant");
+    cofre.classList.remove("cofre-brillant");
     cofre.src = "imatges/cofre_comu.png";
 
     // Reiniciem el text
@@ -988,58 +1333,111 @@ function tancarCofre() {
 // ===============================
 
 function mostrarPremi() {
-    
 
-    const cofre = document.getElementById("imatgeCofre");
-    const premi = document.getElementById("premi");
-    const boto = document.querySelector(".obrir");
-    const nom = document.getElementById("nomRaresa");
-    const brillantor = document.getElementById("brillantorPantalla");
+    const cofre =
+        document.getElementById("imatgeCofre");
+
+    const premi =
+        document.getElementById("premi");
+
+    const boto =
+        document.querySelector(".obrir");
+
+    const nom =
+        document.getElementById("nomRaresa");
+
+    const brillantor =
+        document.getElementById("brillantorPantalla");
+
 
     // Evitem clicar dues vegades
     boto.disabled = true;
 
+
     // =========================
-    // FASE 1 — TREMOLA
+    // SO DEL COFRE
     // =========================
 
-    premi.textContent = "S'ESTÀ OBRINT... ✨";
+    soObrirCofre();
 
-    cofre.classList.remove("cofre-tremolant");
+
+    // =========================
+    // FASE 1 — COMENÇA A TREMOLAR
+    // =========================
+
+    premi.textContent =
+        "S'ESTÀ OBRINT... ✨";
+
+    cofre.classList.remove(
+        "cofre-tremolant"
+    );
+
+    cofre.classList.remove(
+        "cofre-brillant"
+    );
+
 
     // Forcem que l'animació es reiniciï
     void cofre.offsetWidth;
 
-    cofre.classList.add("cofre-tremolant");
+
+    cofre.classList.add(
+        "cofre-tremolant"
+    );
 
 
     // =========================
-    // FASE 2 — COMENÇA LA LLUM
+    // FASE 2 — LLUM + BRILLANTOR
     // =========================
 
     setTimeout(function() {
 
-        brillantor.classList.remove("final");
+        // So màgic
+        soLlum();
+
+
+        // Llum de pantalla
+        brillantor.classList.remove(
+            "final"
+        );
 
         void brillantor.offsetWidth;
 
-        brillantor.classList.add("activa");
+        brillantor.classList.add(
+            "activa"
+        );
+
+
+        // Brillantor pròpia del cofre
+        cofre.classList.remove(
+            "cofre-brillant"
+        );
+
+        void cofre.offsetWidth;
+
+        cofre.classList.add(
+            "cofre-brillant"
+        );
 
     }, 500);
 
 
     // =========================
     // FASE 3 — CANVIEM EL COFRE
-    // MENTRE LA PANTALLA ÉS BLANCA
     // =========================
 
     setTimeout(function() {
 
-        const tipus = cofres[diaObert - 1];
+        const tipus =
+            cofres[diaObert - 1];
 
-        cofre.src = "imatges/cofre_" + tipus + ".png";
+        cofre.src =
+            "imatges/cofre_" +
+            tipus +
+            ".png";
 
-        nom.textContent = noms[tipus];
+        nom.textContent =
+            noms[tipus];
 
     }, 850);
 
@@ -1050,10 +1448,25 @@ function mostrarPremi() {
 
     setTimeout(function() {
 
-        brillantor.classList.remove("activa");
-        brillantor.classList.add("final");
+        brillantor.classList.remove(
+            "activa"
+        );
 
-        premi.textContent = "El teu cofre és... ✨";
+        brillantor.classList.add(
+            "final"
+        );
+
+        cofre.classList.remove(
+            "cofre-brillant"
+        );
+
+        cofre.classList.remove(
+            "cofre-tremolant"
+        );
+
+
+        premi.textContent =
+            "El teu cofre és... ✨";
 
     }, 1100);
 
@@ -1064,14 +1477,16 @@ function mostrarPremi() {
 
     setTimeout(function() {
 
-        premi.textContent = "El teu cofre és... ✨";
+        premi.textContent =
+            "El teu cofre és... ✨";
 
-        boto.textContent = "VEURE PREMI 🎁";
+        boto.textContent =
+            "VEURE PREMI 🎁";
 
         boto.disabled = false;
 
-        // Canviem l'acció del botó
-        boto.onclick = mostrarPremiFinal;
+        boto.onclick =
+            mostrarPremiFinal;
 
     }, 1500);
 }
@@ -1088,7 +1503,25 @@ function mostrarPremiFinal() {
 
     void premi.offsetWidth;
 
-    premi.textContent = premis[diaObert - 1];
+    if (diaObert === 22) {
+
+        premi.innerHTML = `
+            <p>✨ HAS DESBLOQUEJAT UN NOU RECORD ✨</p>
+
+            <img 
+                src="imatges/regal_minecraft.png"
+                alt="El nostre record Minecraft"
+                class="premi-imatge"
+            >
+
+            <p>Un petit trosset del nostre món ❤️</p>
+        `;
+
+    } else {
+
+        premi.textContent = premis[diaObert - 1];
+
+    }
 
     premi.classList.add("premi-apareix");
 
@@ -1241,7 +1674,7 @@ function obtenirDiaActual() {
 // Posa true mentre fem proves
 const modeProves = false;
 
-const diaProva = 10;
+const diaProva = 30;
 
 const diaActual = modeProves
     ? diaProva
@@ -1540,32 +1973,61 @@ function ocultarMissatgeBloquejat() {
 }
 </script>
 
-</body>
 
+<!-- ===============================
+     BRILLANTOR DE LA PANTALLA
+================================ -->
+
+<div
+    class="brillantor-pantalla"
+    id="brillantorPantalla">
 </div>
 
-<div class="brillantor-pantalla" id="brillantorPantalla"></div>
 
+<!-- ===============================
+     FINESTRA DEL COFRE
+================================ -->
 
-<div class="finestra" id="finestra">
+<div
+    class="finestra"
+    id="finestra">
 
     <div class="recompensa">
 
-        <button class="tancar" onclick="tancarCofre()">✕</button>
+        <button
+            class="tancar"
+            onclick="tancarCofre()">
+            ✕
+        </button>
 
-        <p id="numeroDia">DIA 1</p>
+        <p id="numeroDia">
+            DIA 1
+        </p>
 
-        <img id="imatgeCofre" src="imatges/cofre_comu.png" alt="Cofre">
+        <img
+            id="imatgeCofre"
+            src="imatges/cofre_comu.png"
+            alt="Cofre">
 
-        <h2 id="nomRaresa">COMÚ</h2>
+        <h2 id="nomRaresa">
+            COMÚ
+        </h2>
 
-        <p id="premi">Una sorpresa per a tu ❤️</p>
+        <p id="premi">
+            Una sorpresa per a tu ❤️
+        </p>
 
-        <button class="obrir" onclick="mostrarPremi()">
+        <button
+            class="obrir"
+            onclick="mostrarPremi()">
+
             OBRIR COFRE
+
         </button>
 
     </div>
 
 </div>
+
+</body>
 </html>
